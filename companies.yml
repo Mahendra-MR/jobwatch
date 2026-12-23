@@ -12,3 +12,4 @@ companies:
   - {name: Apple, type: apple}
   - {name: Deloitte, type: deloitte}
   - {name: Revantage, type: workday, host: revantage.wd1.myworkdayjobs.com, tenant: revantage, site: Revantage}
+  - {name: United Airlines, type: workday, host: united.wd108.myworkdayjobs.com, tenant: united, site: United_Airlines}
