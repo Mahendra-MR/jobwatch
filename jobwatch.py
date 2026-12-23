@@ -81,11 +81,11 @@ def fetch_workday(cfg, cities, terms):
     jobs = {}
     base = f"https://{cfg['host']}/wday/cxs/{cfg['tenant']}/{cfg['site']}/jobs"
     pattern = city_regex(cities)
-    for term in terms:
+    for term in terms[:2]:
         for offset in (0, 20):
             body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term}).encode()
             data = json.loads(get(base, body, {"content-type": "application/json"}))
-            time.sleep(2.5)
+            time.sleep(4)
             postings = data.get("jobPostings", [])
             for p in postings:
                 path = p.get("externalPath", "")
