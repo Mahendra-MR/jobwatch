@@ -1,0 +1,8 @@
+# Copy to profile.yml, or paste this whole file into a repo secret named PROFILE_YAML to keep it private.
+# Leave out "companies" to watch every company in companies.yml.
+cities: [Bengaluru]
+search_terms: ["software engineer", "java", "backend", "full stack", "android"]
+include: ['software', 'developer', '\bsde\b', 'back.?end', 'full.?stack', '\bjava\b', 'android', 'kotlin', 'spring']
+exclude: ['\bsenior\b', '\bsr\b', '\blead\b', 'staff', 'principal', 'manager', 'director', 'architect', 'intern\b', '\btest\b', '\bqa\b', 'sdet', 'devops', '\bsre\b', 'scientist']
+max_years_required: 4
+# companies: [Barclays, HPE, Honeywell]

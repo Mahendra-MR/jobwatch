@@ -1,0 +1,13 @@
+# Add a company by copying a line. Types: workday, oracle, google, deloitte, goldman, apple.
+# For workday: host, tenant, site come from the careers URL, e.g. https://<host>/<site> .
+# For oracle: host and site (the site code in .../sites/<site>/...). location_ids is optional (city to Oracle locationId).
+companies:
+  - {name: Wells Fargo, type: workday, host: wf.wd1.myworkdayjobs.com, tenant: wf, site: WellsFargoJobs}
+  - {name: Barclays, type: workday, host: barclays.wd3.myworkdayjobs.com, tenant: barclays, site: External_Career_Site_Barclays}
+  - {name: HPE, type: workday, host: hpe.wd5.myworkdayjobs.com, tenant: hpe, site: Jobsathpe}
+  - {name: Honeywell, type: oracle, host: ibqbjb.fa.ocs.oraclecloud.com, site: Honeywell}
+  - {name: JPMorgan, type: oracle, host: jpmc.fa.oraclecloud.com, site: CX_1001, location_ids: {Bengaluru: "300000000289360"}}
+  - {name: Goldman Sachs, type: goldman}
+  - {name: Google, type: google}
+  - {name: Apple, type: apple}
+  - {name: Deloitte, type: deloitte}
