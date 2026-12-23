@@ -29,7 +29,7 @@ def get(url, data=None, headers=None):
         except urllib.error.HTTPError as e:
             if e.code != 429 or attempt == 3:
                 raise
-            time.sleep(10 * (attempt + 1))
+            time.sleep(15 * 2 ** attempt)
 
 
 def city_regex(cities):
@@ -85,13 +85,16 @@ def fetch_workday(cfg, cities, terms):
         for offset in (0, 20):
             body = json.dumps({"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term}).encode()
             data = json.loads(get(base, body, {"content-type": "application/json"}))
-            time.sleep(1.5)
-            for p in data.get("jobPostings", []):
+            time.sleep(2.5)
+            postings = data.get("jobPostings", [])
+            for p in postings:
                 path = p.get("externalPath", "")
                 if re.search(pattern, path + " " + p.get("locationsText", ""), re.I):
                     jobs[f"{cfg['name']}:{path}"] = {
                         "company": cfg["name"], "title": p["title"],
                         "url": f"https://{cfg['host']}/en-US/{cfg['site']}{path}"}
+            if len(postings) < 20:
+                break
     return jobs
 
 
@@ -154,7 +157,7 @@ def fetch_goldman(cfg, cities, terms):
         data = json.loads(get("https://api-higher.gs.com/gateway/api/v1/graphql", json.dumps(body).encode(),
                               {"content-type": "application/json"}))
         for it in data["data"]["roleSearch"]["items"]:
-            if any(l["city"].lower() in wanted for l in it["locations"]):
+            if any((l["city"] or "").lower() in wanted for l in it["locations"]):
                 jobs[f"gs:{it['roleId']}"] = {"company": "Goldman Sachs", "title": it["jobTitle"],
                                               "url": f"https://higher.gs.com/roles/{it['roleId'].split('_')[0]}"}
         time.sleep(1)
@@ -238,18 +241,30 @@ def send_email(matches):
     return True
 
 
+def load_state():
+    if not STATE.exists():
+        return set(), set()
+    data = json.loads(STATE.read_text())
+    return set(data["seen"]), set(data["baselined"])
+
+
+def save_state(seen, baselined):
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps({"baselined": sorted(baselined), "seen": sorted(seen)}, indent=0))
+
+
 def main():
     profile = load_profile()
     companies = yaml.safe_load((ROOT / "companies.yml").read_text())["companies"]
-    first_run = not STATE.exists()
-    seen = set(json.loads(STATE.read_text())) if not first_run else set()
+    seen, baselined = load_state()
     jobs, errors = collect(companies, profile)
-    matches = [] if first_run else find_matches(jobs, seen, profile)
+    fetched = {j["company"] for j in jobs.values()}
+    quiet = {k for k, j in jobs.items() if j["company"] not in baselined}
+    matches = find_matches({k: j for k, j in jobs.items() if k not in quiet}, seen, profile)
     delivered = bool(matches) and send_email(matches)
     match_keys = {k for k, j in jobs.items() if j in matches}
     seen |= (set(jobs) - match_keys) | (match_keys if delivered else set())
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(sorted(seen)))
+    save_state(seen, baselined | fetched)
     print(f"seen={len(seen)} new_matches={len(matches)} emailed={delivered} errors={errors or 'none'}")
 
 

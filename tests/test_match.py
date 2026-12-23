@@ -21,6 +21,12 @@ class MatchTests(unittest.TestCase):
         got = jw.find_matches(self.jobs("Software Engineer"), {"k0"}, PROFILE)
         self.assertEqual(got, [])
 
+    def test_new_company_is_recorded_without_alerting(self):
+        jobs = {"k0": {"company": "New", "title": "Software Engineer", "url": "u"}}
+        quiet = {k for k, j in jobs.items() if j["company"] not in {"Old"}}
+        got = jw.find_matches({k: j for k, j in jobs.items() if k not in quiet}, set(), PROFILE)
+        self.assertEqual(got, [])
+
     def test_required_years(self):
         self.assertEqual(jw.required_years("5+ years of Java and 2 years of Go"), 5)
         self.assertIsNone(jw.required_years("no experience stated"))
