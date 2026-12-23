@@ -120,6 +120,16 @@ def fetch_oracle(cfg, cities, terms):
     return jobs
 
 
+def fetch_greenhouse(cfg, cities, terms):
+    jobs = {}
+    pattern = city_regex(cities)
+    data = json.loads(get(f"https://boards-api.greenhouse.io/v1/boards/{cfg['board']}/jobs"))
+    for p in data.get("jobs", []):
+        if re.search(pattern, (p.get("location") or {}).get("name", ""), re.I):
+            jobs[f"{cfg['name']}:{p['id']}"] = {"company": cfg["name"], "title": p["title"], "url": p["absolute_url"]}
+    return jobs
+
+
 def fetch_google(cfg, cities, terms):
     jobs = {}
     for term in terms:
@@ -183,7 +193,7 @@ def fetch_apple(cfg, cities, terms):
     return jobs
 
 
-FETCHERS = {"workday": fetch_workday, "oracle": fetch_oracle, "google": fetch_google,
+FETCHERS = {"workday": fetch_workday, "greenhouse": fetch_greenhouse, "oracle": fetch_oracle, "google": fetch_google,
             "deloitte": fetch_deloitte, "goldman": fetch_goldman, "apple": fetch_apple}
 BENGALURU_ONLY_TYPES = {"google", "deloitte", "apple"}
 
