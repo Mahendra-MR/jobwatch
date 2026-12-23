@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send a test email instead of checking jobs"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -21,6 +26,7 @@ jobs:
       - run: python jobwatch.py
         env:
           PROFILE_YAML: ${{ secrets.PROFILE_YAML }}
+          SEND_TEST: ${{ inputs.send_test && '1' || '0' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}

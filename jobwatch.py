@@ -253,7 +253,14 @@ def save_state(seen, baselined):
     STATE.write_text(json.dumps({"baselined": sorted(baselined), "seen": sorted(seen)}, indent=0))
 
 
+def send_test():
+    sample = [{"company": "jobwatch", "title": "Test alert: email is working", "url": "https://github.com/Mahendra-MR/jobwatch"}]
+    print(f"test email sent={send_email(sample)}")
+
+
 def main():
+    if os.environ.get("SEND_TEST") == "1":
+        return send_test()
     profile = load_profile()
     companies = yaml.safe_load((ROOT / "companies.yml").read_text())["companies"]
     seen, baselined = load_state()
