@@ -237,6 +237,7 @@ def send_email(matches):
     msg["From"], msg["To"] = user, to
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
+    print(f"smtp user={user!r} password_length={len(password)} to={to!r}")
     with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST") or "smtp.gmail.com", 465, timeout=30) as s:
         s.login(user, password)
         s.send_message(msg)
