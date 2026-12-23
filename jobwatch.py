@@ -237,8 +237,10 @@ def send_email(matches):
     msg["From"], msg["To"] = user, to
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
-    print(f"smtp user={user!r} password_length={len(password)} to={to!r}")
-    with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST") or "smtp.gmail.com", 465, timeout=30) as s:
+    host = os.environ.get("SMTP_HOST") or "smtp.gmail.com"
+    if host == "smtp.gmail.com" and len(password) != 16:
+        raise SystemExit(f"SMTP_PASSWORD has {len(password)} characters but a Gmail app password has exactly 16 letters. Create a new one and paste only those 16 letters.")
+    with smtplib.SMTP_SSL(host, 465, timeout=30) as s:
         s.login(user, password)
         s.send_message(msg)
     return True
