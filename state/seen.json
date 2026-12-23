@@ -1,6 +1,7 @@
 {
 "baselined": [
 "Apple",
+"DAT",
 "Deloitte",
 "Goldman Sachs",
 "Google",
@@ -10,6 +11,8 @@
 "Revantage"
 ],
 "seen": [
+"DAT:6104357004",
+"DAT:6303141004",
 "HPE:/job/Bengaluru-Karntaka-India/Cloud-Developer_1218688-2",
 "HPE:/job/Bengaluru-Karntaka-India/College-Intern_1211843-2",
 "HPE:/job/Bengaluru-Karntaka-India/Embedded-Software-Engineer_1210836-2",
@@ -176,6 +179,7 @@
 "apple:200700076",
 "apple:200702422",
 "deloitte:58076144",
+"deloitte:58083844",
 "deloitte:58083944",
 "deloitte:58341944",
 "deloitte:58936744",
@@ -300,6 +304,7 @@
 "google:129639398412034758",
 "google:134407434880852678",
 "google:134562225502200518",
+"google:137868421533442758",
 "google:139786798740972230",
 "google:139822508172812998",
 "google:140167109505098438",
