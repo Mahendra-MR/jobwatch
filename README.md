@@ -61,7 +61,7 @@ New companies are added here regularly. To get them in your fork, open your fork
 ## Good to know
 - It checks hourly, but GitHub may delay a run by a few minutes when it is busy.
 - GitHub turns off scheduled workflows after 60 days with no activity in a repo. The bot commit that saves your seen jobs usually keeps it active. If alerts stop, open the Actions tab and click **Enable workflow**.
-- Some company sites rate limit or block cloud servers. If a company keeps failing, the run log in the Actions tab shows an error for it. The other companies still work.
+- Some Workday sites (Wells Fargo and Barclays in my tests) often answer GitHub's servers with "429 Too Many Requests". They work on some runs and fail on others, and a job is never lost when a run fails, it is picked up on the next good run. If a company keeps failing, the run log in the Actions tab shows an error for it. The other companies still work.
 - Only job titles are matched. Years of experience are checked for Google and Deloitte only. Read the job page before you apply.
 - This only reads public job listings and never applies for you. Keep your runs polite: do not set the schedule faster than hourly.
 
