@@ -224,6 +224,8 @@ def build_email(matches):
 
 def send_email(matches):
     user, password, to = os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASSWORD"), os.environ.get("NOTIFY_EMAIL")
+    user, to = (user or "").strip(), (to or "").strip()
+    password = "".join((password or "").split())
     if not (user and password and to):
         print("Email not configured (SMTP_USER, SMTP_PASSWORD, NOTIFY_EMAIL). Matches:")
         for j in matches:
