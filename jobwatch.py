@@ -120,6 +120,26 @@ def fetch_oracle(cfg, cities, terms):
     return jobs
 
 
+def fetch_ibm(cfg, cities, terms):
+    jobs = {}
+    pattern = city_regex(cities)
+    for term in terms[:2]:
+        body = json.dumps({
+            "appId": "careers", "scopes": ["careers2"],
+            "query": {"bool": {"must": [
+                {"simple_query_string": {"query": term, "fields": ["title^3", "description^2", "body^1"]}},
+                {"match": {"field_keyword_05": cfg.get("country", "India")}}]}},
+            "size": 100, "from": 0, "sort": [{"dcdate": "desc"}],
+            "_source": ["title", "url", "field_keyword_19"], "lang": "zz", "all": False}).encode()
+        data = json.loads(get("https://www-api.ibm.com/search/api/v2", body, {"content-type": "application/json"}))
+        for h in data.get("hits", {}).get("hits", []):
+            src = h.get("_source", {})
+            if src.get("url") and re.search(pattern, src.get("field_keyword_19") or "", re.I):
+                jobs[f"{cfg['name']}:{src['url']}"] = {"company": cfg["name"], "title": src["title"], "url": src["url"]}
+        time.sleep(1)
+    return jobs
+
+
 def fetch_greenhouse(cfg, cities, terms):
     jobs = {}
     pattern = city_regex(cities)
@@ -194,7 +214,7 @@ def fetch_apple(cfg, cities, terms):
 
 
 FETCHERS = {"workday": fetch_workday, "greenhouse": fetch_greenhouse, "oracle": fetch_oracle, "google": fetch_google,
-            "deloitte": fetch_deloitte, "goldman": fetch_goldman, "apple": fetch_apple}
+            "ibm": fetch_ibm, "deloitte": fetch_deloitte, "goldman": fetch_goldman, "apple": fetch_apple}
 BENGALURU_ONLY_TYPES = {"google", "deloitte", "apple"}
 
 
