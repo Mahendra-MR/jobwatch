@@ -1,6 +1,6 @@
 # jobwatch
 
-Get an email when a new job that matches your profile opens at the companies you care about. It runs for free on GitHub Actions, checks every hour, and never emails you the same job twice.
+Get an email when a new job that matches your profile opens at the companies you care about. It runs for free on GitHub Actions, checks every 15 minutes (GitHub often runs it less often), and never emails you the same job twice.
 
 You do not need a server. Everyone runs their own copy (a fork), so your profile and email stay private to you.
 
@@ -59,11 +59,11 @@ To limit which companies get checked for you, add `companies: [Barclays, HPE]` t
 New companies are added here regularly. To get them in your fork, open your fork on GitHub and click **Sync fork > Update branch**. Your secrets and your seen jobs are not touched.
 
 ## Good to know
-- It checks hourly, but GitHub may delay a run by a few minutes when it is busy.
+- It is scheduled every 15 minutes, but GitHub delays or skips scheduled runs when it is busy, so in practice it can run only every few hours. For steadier timing, trigger the workflow from an external timer such as cron-job.org.
 - GitHub turns off scheduled workflows after 60 days with no activity in a repo. The bot commit that saves your seen jobs usually keeps it active. If alerts stop, open the Actions tab and click **Enable workflow**.
 - Some Workday sites (Wells Fargo and Barclays in my tests) often answer GitHub's servers with "429 Too Many Requests". They work on some runs and fail on others, and a job is never lost when a run fails, it is picked up on the next good run. If a company keeps failing, the run log in the Actions tab shows an error for it. The other companies still work.
 - Only job titles are matched. Years of experience are checked for Google and Deloitte only. Read the job page before you apply.
-- This only reads public job listings and never applies for you. Keep your runs polite: do not set the schedule faster than hourly.
+- This only reads public job listings and never applies for you. Keep your runs polite: do not schedule it faster than every 15 minutes, because career sites rate limit (Workday returns 429).
 
 ## Run it on your own computer
 ```bash
