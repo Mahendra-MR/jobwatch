@@ -100,7 +100,7 @@ def fetch_workday(cfg, cities, terms):
 
 def fetch_oracle(cfg, cities, terms):
     jobs = {}
-    pattern = city_regex(cities)
+    pattern = cfg.get("location_regex") or city_regex(cities)
     location_ids = cfg.get("location_ids", {})
     for term in terms:
         finder = f"findReqs;siteNumber={cfg['site']},limit=50,keyword={urllib.parse.quote(term)}"
@@ -116,7 +116,7 @@ def fetch_oracle(cfg, cities, terms):
             if re.search(pattern, r.get("PrimaryLocation") or "", re.I):
                 jobs[f"{cfg['name']}:{r['Id']}"] = {
                     "company": cfg["name"], "title": r["Title"],
-                    "url": f"https://{cfg['host']}/hcmUI/CandidateExperience/en/sites/{cfg['site']}/job/{r['Id']}"}
+                    "url": f"{cfg.get('job_url_base') or 'https://' + cfg['host'] + '/hcmUI/CandidateExperience/en/sites/' + cfg['site'] + '/job'}/{r['Id']}"}
     return jobs
 
 

@@ -1,12 +1,13 @@
 # Add a company by copying a line. Types: workday, greenhouse, oracle, google, deloitte, goldman, apple.
 # For workday: host, tenant, site come from the careers URL, e.g. https://<host>/<site> .
 # For greenhouse: board is the token in boards.greenhouse.io/<board> (or boards-api.greenhouse.io/v1/boards/<board>/jobs).
-# For oracle: host and site (the site code in .../sites/<site>/...). location_ids is optional (city to Oracle locationId).
+# For oracle: host and site (the site code in .../sites/<site>/...). location_ids is optional (city to Oracle locationId). Optional: location_regex (match this instead of your cities, e.g. India when a site lists only the country) and job_url_base (custom job link prefix).
 companies:
   - {name: Wells Fargo, type: workday, host: wf.wd1.myworkdayjobs.com, tenant: wf, site: WellsFargoJobs}
   - {name: Barclays, type: workday, host: barclays.wd3.myworkdayjobs.com, tenant: barclays, site: External_Career_Site_Barclays}
   - {name: HPE, type: workday, host: hpe.wd5.myworkdayjobs.com, tenant: hpe, site: Jobsathpe}
   - {name: Honeywell, type: oracle, host: ibqbjb.fa.ocs.oraclecloud.com, site: Honeywell}
+  - {name: Nokia, type: oracle, host: fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com, site: CX_1, location_regex: India, job_url_base: "https://jobs.nokia.com/en/sites/CX_1/job"}
   - {name: JPMorgan, type: oracle, host: jpmc.fa.oraclecloud.com, site: CX_1001, location_ids: {Bengaluru: "300000000289360"}}
   - {name: Goldman Sachs, type: goldman}
   - {name: Google, type: google}
